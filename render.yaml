@@ -1,0 +1,8 @@
+services:
+  - type: web
+    name: car-price-predictor
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt && python -m ml.train
+    startCommand: gunicorn backend.app:app --bind 0.0.0.0:$PORT
+    healthCheckPath: /api/health
