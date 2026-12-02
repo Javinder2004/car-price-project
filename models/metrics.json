@@ -1,0 +1,40 @@
+{
+  "best_model": "Linear Regression",
+  "dataset_rows": 299,
+  "train_rows": 239,
+  "test_rows": 60,
+  "results": [
+    {
+      "Model": "Linear Regression",
+      "MAE": 1.4728924140032913,
+      "MSE": 6.370752956823239,
+      "RMSE": 2.524035054594773,
+      "R2 Score": 0.7528154215832931,
+      "CV R2 (train)": 0.8686703537207394
+    },
+    {
+      "Model": "KNN Regression",
+      "MAE": 1.1018666666666665,
+      "MSE": 4.051666,
+      "RMSE": 2.0128750582189645,
+      "R2 Score": 0.8427957638786381,
+      "CV R2 (train)": 0.8655358462789688
+    },
+    {
+      "Model": "Decision Tree Regression",
+      "MAE": 1.5233039105980408,
+      "MSE": 9.837909099783236,
+      "RMSE": 3.1365441332433432,
+      "R2 Score": 0.6182901095344929,
+      "CV R2 (train)": 0.7103605165722975
+    },
+    {
+      "Model": "Support Vector Regression",
+      "MAE": 0.8822592601181612,
+      "MSE": 4.006513293906472,
+      "RMSE": 2.001627661156408,
+      "R2 Score": 0.8445476843652343,
+      "CV R2 (train)": 0.8512427316075813
+    }
+  ]
+}

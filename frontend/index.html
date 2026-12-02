@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CarValue AI · Used Car Price Predictor</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="brand"><span class="logo">🚗</span> CarValue AI</div>
+    <div class="nav-links">
+      <a href="#predict">Predict</a>
+      <a href="#insights">Insights</a>
+      <a href="#models">Models</a>
+    </div>
+    <button id="theme-toggle" class="icon-btn" aria-label="Toggle dark mode">🌙</button>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-text">
+      <h1>Know what your used car is worth</h1>
+      <p>Machine learning price estimates trained on real used-car sales data.</p>
+      <a href="#predict" class="btn primary hero-cta">Get a price estimate</a>
+    </div>
+    <div class="stats">
+      <div class="stat">
+        <span class="stat-value" data-stat="rows">–</span>
+        <span class="stat-label">Cars analysed</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value" data-stat="avg">–</span>
+        <span class="stat-label">Average price (L)</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value" data-stat="max">–</span>
+        <span class="stat-label">Highest price (L)</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value" data-stat="models">–</span>
+        <span class="stat-label">Models compared</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="predict" class="section">
+      <div class="section-head">
+        <h2>Predict a price</h2>
+        <p>Enter the car details and compare what each model estimates.</p>
+      </div>
+
+      <div class="two-col">
+        <form id="predict-form" class="card form-card" novalidate>
+          <div class="form-grid">
+            <label>Manufacturing year
+              <input type="number" id="year" required>
+            </label>
+            <label>Showroom price (L)
+              <input type="number" id="present_price" step="0.01" required>
+            </label>
+            <label>Kilometers driven
+              <input type="number" id="kms_driven" required>
+            </label>
+            <label>Previous owners
+              <input type="number" id="owner" required>
+            </label>
+            <label>Fuel type
+              <select id="fuel_type" required></select>
+            </label>
+            <label>Seller type
+              <select id="seller_type" required></select>
+            </label>
+            <label>Transmission
+              <select id="transmission" required></select>
+            </label>
+          </div>
+          <div class="form-actions">
+            <button type="button" id="sample-btn" class="btn secondary">Try a sample car</button>
+            <button type="submit" id="submit-btn" class="btn primary">Predict price</button>
+          </div>
+        </form>
+
+        <div id="result-card" class="card result-card">
+          <div id="result-empty" class="empty-state">
+            <div class="empty-icon">📊</div>
+            <h3>Your estimate appears here</h3>
+            <p class="muted">Fill in the form or try a sample car to see the predicted price, model comparison and price-by-age forecast.</p>
+          </div>
+
+          <div id="result-content" hidden>
+            <span id="best-badge" class="badge"></span>
+            <div class="big-price"><span id="price-value">0.00</span><small> L</small></div>
+            <p id="price-context" class="muted"></p>
+
+            <h3>Model predictions</h3>
+            <div class="chart-box small"><canvas id="comparison-chart"></canvas></div>
+
+            <h3>Estimated price by car age</h3>
+            <div class="chart-box small"><canvas id="curve-chart"></canvas></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="insights" class="section">
+      <div class="section-head">
+        <h2>Market insights</h2>
+        <p>What the dataset reveals about used car prices.</p>
+      </div>
+
+      <div class="chart-grid">
+        <div class="card">
+          <h3>Price distribution</h3>
+          <div class="chart-box"><canvas id="hist-chart"></canvas></div>
+        </div>
+        <div class="card">
+          <h3>Showroom vs selling price</h3>
+          <div class="chart-box"><canvas id="scatter-chart"></canvas></div>
+        </div>
+        <div class="card">
+          <h3>Average price by fuel</h3>
+          <div class="chart-box"><canvas id="fuel-chart"></canvas></div>
+        </div>
+        <div class="card">
+          <h3>Sales by seller type</h3>
+          <div class="chart-box"><canvas id="seller-chart"></canvas></div>
+        </div>
+        <div class="card wide">
+          <h3>Average selling price by year</h3>
+          <div class="chart-box"><canvas id="yearly-chart"></canvas></div>
+        </div>
+        <div class="card wide">
+          <h3>Correlation matrix</h3>
+          <p class="muted small-text">Blue means values rise together, red means one falls as the other rises.</p>
+          <div id="corr-grid" class="corr-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="models" class="section">
+      <div class="section-head">
+        <h2>Model performance</h2>
+        <p id="metrics-summary" class="muted">Loading metrics…</p>
+      </div>
+
+      <div class="card">
+        <div class="chart-box"><canvas id="models-chart"></canvas></div>
+      </div>
+
+      <div class="card table-card">
+        <div class="table-wrap">
+          <table id="metrics-table" hidden>
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th>MAE</th>
+                <th>MSE</th>
+                <th>RMSE</th>
+                <th>R² (test)</th>
+                <th>CV R² (train)</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Built with Flask, scikit-learn and Chart.js · Prices in lakhs
+  </footer>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
